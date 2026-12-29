@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "(^\.|\.(sql|zip|log|bak|ini|env)$)">
+Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(?:config|database|storage|tests|tools|documentation)/ - [F,L]
+RewriteRule ^includes/(?!forgot_password\.php$|verify_reset_otp\.php$|reset_password\.php$) - [F,L]
+</IfModule>

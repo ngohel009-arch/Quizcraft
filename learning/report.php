@@ -1,0 +1,12 @@
+<?php
+require_once __DIR__.'/../includes/learning.php';require_once __DIR__.'/../includes/simple_pdf.php';require_login();$u=current_user();
+try{
+ ql_fail(($_SERVER['REQUEST_METHOD']??'GET')==='POST','Open Portfolio to request a report.');csrf_verify();qs_require_stepup();$subject=ql_student($conn,$u,ql_int($_POST['student']??null));$month=ql_text($_POST['month']??'',7,7);ql_fail((bool)preg_match('/^20\d{2}-(0[1-9]|1[0-2])$/',$month),'Choose a valid report month.');$reason=ql_text($_POST['reason']??'',10,1000);
+ $start=$month.'-01';$end=date('Y-m-d',strtotime($start.' +1 month'));$rows=db_all($conn,'SELECT quiz_title,score,total_marks,percentage,status,attempted_at FROM results WHERE user_id=? AND attempted_at>=? AND attempted_at<? ORDER BY attempted_at','iss',[(int)$subject['id'],$start,$end]);
+ $p=db_one($conn,'SELECT COUNT(*) AS completed,COALESCE(SUM(score),0) AS correct,COALESCE(SUM(total),0) AS total FROM practice_sessions WHERE user_id=? AND kind="online" AND state="completed" AND completed_at>=? AND completed_at<?','iss',[(int)$subject['id'],$start,$end]);
+ $lines=['QuizCraft | Monthly learning progress','Month: '.$month,'Student: '.$subject['name'].' (#'.$subject['id'].')','Class: '.($subject['class']??''),'Generated: '.date('Y-m-d H:i').' '.date_default_timezone_get(),'','For the student and their parent / guardian.','Quiz submissions: '.count($rows),'Online practice sessions completed: '.$p['completed'],'Practice answers correct: '.$p['correct'].' / '.$p['total'],'','Quiz results'];
+ foreach($rows as $r){$lines[]=mb_substr($r['quiz_title'],0,70);$lines[]=$r['attempted_at'].' | '.$r['score'].'/'.$r['total_marks'].' | '.$r['percentage'].'% | '.$r['status'];}
+ if(!$rows)$lines[]='No quiz submissions in this month.';$lines[]='';$lines[]='Offline practice is excluded. This report is not an official transcript.';$lines[]='A score correction does not retroactively recalculate rewards or certificates.';
+ db_exec($conn,'INSERT INTO data_exports(actor_id,subject_id,export_type,reason) VALUES(?,?,"monthly_pdf",?)','iis',[(int)$u['id'],(int)$subject['id'],$reason]);qs_event($conn,(int)$u['id'],'data_export','Monthly report exported for student #'.$subject['id'].'.');
+ $pdf=ql_pdf($lines);header('Content-Type: application/pdf');header('Content-Disposition: attachment; filename="QuizCraft-progress-'.$month.'.pdf"');header('Content-Length: '.strlen($pdf));echo $pdf;
+}catch(DomainException $e){http_response_code(400);echo e($e->getMessage());}

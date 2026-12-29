@@ -1,0 +1,82 @@
+[
+    {
+        "scenario": "all correct",
+        "status": "PASS",
+        "actual": 12
+    },
+    {
+        "scenario": "wrong and unanswered",
+        "status": "PASS",
+        "actual": 3
+    },
+    {
+        "scenario": "all unanswered",
+        "status": "PASS",
+        "actual": 0
+    },
+    {
+        "scenario": "negative score",
+        "status": "PASS",
+        "actual": -3
+    },
+    {
+        "scenario": "invalid nested option",
+        "status": "PASS",
+        "actual": 0
+    },
+    {
+        "scenario": "Percentage rounding is applied before pass comparison",
+        "status": "PASS",
+        "actual": 33.33
+    },
+    {
+        "scenario": "Resume same attempt and deadline",
+        "status": "PASS",
+        "actual": null
+    },
+    {
+        "scenario": "Reject invalid option",
+        "status": "PASS",
+        "actual": null
+    },
+    {
+        "scenario": "Timeout ignores late altered answer",
+        "status": "PASS",
+        "actual": 4
+    },
+    {
+        "scenario": "Idempotent finalization",
+        "status": "PASS",
+        "actual": null
+    },
+    {
+        "scenario": "One result stored",
+        "status": "PASS",
+        "actual": null
+    },
+    {
+        "scenario": "Passing result issues certificate",
+        "status": "PASS",
+        "actual": null
+    },
+    {
+        "scenario": "Attempt limit enforced",
+        "status": "PASS",
+        "actual": null
+    },
+    {
+        "scenario": "Future start rejected",
+        "status": "PASS",
+        "actual": null
+    },
+    {
+        "scenario": "Past end rejected",
+        "status": "PASS",
+        "actual": null
+    },
+    {
+        "scenario": "College eligibility is enforced",
+        "status": "PASS",
+        "actual": null
+    }
+]

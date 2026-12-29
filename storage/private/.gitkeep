@@ -1,0 +1,2 @@
+# Private resource files and the generated audit key are stored here in development.
+# Set QC_PRIVATE_PATH outside the Apache document root for production.

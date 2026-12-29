@@ -1,0 +1,13 @@
+<?php
+// Included only by authenticated learning/index.php.
+if(!isset($u)) { http_response_code(403); exit; }
+if(ql_staff($u)) { echo '<div class="alert alert-info">Study plan is not available for faculty or administrators.</div>'; return; }
+$settings=ql_settings($conn);if(!$settings['enabled'])echo '<div class="alert alert-warning">The planner is paused.</div>';
+$m=ql_sync($conn,$u);
+echo '<div class="ql-stats">';foreach(['Readiness estimate'=>$m['readiness']===null?'—':$m['readiness'].'%','Practice streak'=>$m['streak'].' days','Daily questions'=>(int)$settings['daily_limit']] as $label=>$val)echo '<section class="ql-stat"><span>'.e($label).'</span><strong>'.e($val).'</strong></section>';echo '</div><p class="ql-meta">Readiness averages topic performance from recent quizzes and online practice. It is a learning indicator, not an exam prediction.</p>';
+echo '<div class="ql-grid"><section><article class="ql-card"><h2>Daily adaptive practice</h2><p>One online session per day. Difficulty adjusts after each answer. Resume the same session after a refresh.</p>';
+ql_form('practice_start');ql_select('category_id','Focus topic',[0=>'All released topics']+array_column(ql_topics($conn,$u),'name','id'));ql_submit('Start / resume practice');
+echo '<hr><h3>Offline practice</h3><p>Download a practice page, save your answers while offline, then import them here within seven days. Offline scores do not count toward grades, readiness or rewards.</p>';ql_form('practice_start',['kind'=>'offline']);ql_select('category_id','Offline topic',[0=>'All released topics']+array_column(ql_topics($conn,$u),'name','id'));ql_submit('Prepare offline packet');echo '</article></section><section><article class="ql-card"><h2>Topics to revisit</h2>';
+if(!$m['topics'])ql_empty('Take a quiz to see topic strengths and revision suggestions.');foreach($m['topics'] as $t)echo '<p><strong>'.e($t['name']).'</strong> <span class="float-end">'.$t['score'].'%</span><progress class="ql-progress" max="100" value="'.$t['score'].'" aria-label="'.e($t['name']).'"></progress></p>';
+echo '<a class="btn btn-outline-light" href="?tab=doubts">I don’t understand this topic</a></article><article class="ql-card"><h2>Upcoming quizzes</h2>';
+$up=array_filter(db_all($conn,'SELECT * FROM quizzes WHERE status="active" AND schedule_start>NOW() ORDER BY schedule_start LIMIT 200'),fn($q)=>is_student_eligible_for_quiz($u,$q));if(!$up)ql_empty('No upcoming scheduled quizzes.');foreach(array_slice($up,0,5) as $q)echo '<p><a href="'.e(base_url('quizzes.php')).'">'.e($q['title']).'</a><br><small>'.e($q['schedule_start']).'</small></p>';echo '</article></section></div>';

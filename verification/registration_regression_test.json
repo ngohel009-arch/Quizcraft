@@ -1,0 +1,114 @@
+[
+    {
+        "scenario": "Correct class/department maps to designated teacher",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Another department has no implicit mapping",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Another college has no implicit mapping",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Unknown class has no implicit mapping",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Assigned teacher sees one pending request",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Same-department different-class teacher sees no request",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Other-department teacher sees no request",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Same-department teacher cannot approve by guessed request ID",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Other-department teacher cannot approve by guessed request ID",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Missing enrollment is rejected",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Oversized enrollment is rejected",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Inactive class teacher cannot receive requests",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Inactive class cannot receive requests",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Inactive department cannot receive requests",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Reassignment removes old teacher queue",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Reassignment transfers pending queue to new teacher",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Former class teacher cannot approve after reassignment",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Approved account retains registration password",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Approved student retains exact requested class",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Approved student retains department and college",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Approved student can log in without forced temporary password",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Biography remains text rather than coerced zero",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Request records reviewer and allocated class",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Approved request leaves teacher queue",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Repeated approval cannot create another account",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Duplicate enrollment rejected before account creation",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Administrator oversight can approve routed request",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Database unique constraint blocks duplicate enrollment",
+        "status": "PASS"
+    }
+]

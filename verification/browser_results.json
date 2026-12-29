@@ -1,0 +1,142 @@
+[
+  {
+    "role": "guest",
+    "path": "login.php",
+    "width": 390,
+    "status": 200,
+    "viewport": 390,
+    "content": 390,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "guest",
+    "path": "register.php",
+    "width": 390,
+    "status": 200,
+    "viewport": 390,
+    "content": 390,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "admin",
+    "path": "superadmin/classes.php",
+    "width": 390,
+    "status": 200,
+    "viewport": 390,
+    "content": 390,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "admin",
+    "path": "superadmin/quiz_audiences.php",
+    "width": 390,
+    "status": 200,
+    "viewport": 390,
+    "content": 390,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "owner",
+    "path": "teacher/quizzes.php",
+    "width": 390,
+    "status": 200,
+    "viewport": 390,
+    "content": 390,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "scenario": "Create modal opens",
+    "width": 390,
+    "pass": true
+  },
+  {
+    "scenario": "Modal receives input above backdrop",
+    "width": 390,
+    "pass": true
+  },
+  {
+    "role": "student",
+    "path": "quizzes.php",
+    "width": 390,
+    "status": 200,
+    "viewport": 390,
+    "content": 390,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "guest",
+    "path": "login.php",
+    "width": 1440,
+    "status": 200,
+    "viewport": 1440,
+    "content": 1440,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "guest",
+    "path": "register.php",
+    "width": 1440,
+    "status": 200,
+    "viewport": 1440,
+    "content": 1440,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "admin",
+    "path": "superadmin/classes.php",
+    "width": 1440,
+    "status": 200,
+    "viewport": 1440,
+    "content": 1440,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "admin",
+    "path": "superadmin/quiz_audiences.php",
+    "width": 1440,
+    "status": 200,
+    "viewport": 1440,
+    "content": 1440,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "role": "owner",
+    "path": "teacher/quizzes.php",
+    "width": 1440,
+    "status": 200,
+    "viewport": 1440,
+    "content": 1440,
+    "errors": [],
+    "pass": true
+  },
+  {
+    "scenario": "Create modal opens",
+    "width": 1440,
+    "pass": true
+  },
+  {
+    "scenario": "Modal receives input above backdrop",
+    "width": 1440,
+    "pass": true
+  },
+  {
+    "role": "student",
+    "path": "quizzes.php",
+    "width": 1440,
+    "status": 200,
+    "viewport": 1440,
+    "content": 1440,
+    "errors": [],
+    "pass": true
+  }
+]

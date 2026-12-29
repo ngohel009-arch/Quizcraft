@@ -1,0 +1,254 @@
+[
+  {
+    "scenario": "Public home",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Public login.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Public register.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin password login requests OTP",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin OTP login succeeds",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner password login requests OTP",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner OTP login succeeds",
+    "status": "PASS"
+  },
+  {
+    "scenario": "peer password login requests OTP",
+    "status": "PASS"
+  },
+  {
+    "scenario": "peer OTP login succeeds",
+    "status": "PASS"
+  },
+  {
+    "scenario": "outsider password login requests OTP",
+    "status": "PASS"
+  },
+  {
+    "scenario": "outsider OTP login succeeds",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Admin assigns class teacher",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Registration preserves class and bio",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner registration queue scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "peer registration queue scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "outsider registration queue scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Peer cannot approve guessed ID",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Class teacher approves",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Teacher creates targeted draft",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Teacher adds question",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Teacher publishes",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner quiz list scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner direct quiz preview scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "peer quiz list scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "peer direct quiz preview scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "outsider quiz list scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "outsider direct quiz preview scope",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student password login requests OTP",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student OTP login succeeds",
+    "status": "PASS"
+  },
+  {
+    "scenario": "wrong password login requests OTP",
+    "status": "PASS"
+  },
+  {
+    "scenario": "wrong OTP login succeeds",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Target class sees quiz",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Wrong class cannot see quiz",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Wrong class cannot start quiz",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Student starts quiz",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Student submits and server grades",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner result isolation",
+    "status": "PASS"
+  },
+  {
+    "scenario": "peer result isolation",
+    "status": "PASS"
+  },
+  {
+    "scenario": "outsider result isolation",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin page superadmin/index.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin page superadmin/classes.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin page superadmin/quiz_audiences.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin page superadmin/users.php?q=HTTP",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin page superadmin/pending_users.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin page superadmin/admin_quizzes.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin page superadmin/reports.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "admin page superadmin/academic/index.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner page teacher/index.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner page teacher/questions.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner page teacher/quiz_edit.php?id=17",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner page teacher/reports.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner page teacher/student_performance.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner page teacher/student_weak_spots.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner page teacher/users.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "owner page learning/index.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student page student/index.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student page results.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student page bookmarked_questions.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student page profile.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student page learning/index.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student page leaderboard.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "student page notifications.php",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Guest preview requires login",
+    "status": "PASS"
+  }
+]

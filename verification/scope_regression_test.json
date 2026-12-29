@@ -1,0 +1,150 @@
+[
+    {
+        "scenario": "Creator can see own quiz",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Same-department teacher cannot see quiz",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Other-department teacher cannot see quiz",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Administrator retains oversight",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Exact student audience allowed",
+        "status": "PASS"
+    },
+    {
+        "scenario": "otherClass cannot see quiz",
+        "status": "PASS"
+    },
+    {
+        "scenario": "otherDepartment cannot see quiz",
+        "status": "PASS"
+    },
+    {
+        "scenario": "otherCollege cannot see quiz",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Missing or global college_id fails closed",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Missing or global department_id fails closed",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Missing or global class fails closed",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Scheduled All cannot bypass exact class",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Correct class remains eligible for scheduled quiz",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Owner learning read succeeds",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Peer learning read denied",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Peer learning edit denied",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Other-class learning question denied",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Eligible released practice pool includes question",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Peer practice pool does not expose questions",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Other department practice pool does not expose questions",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Released practice permits competition",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Scheduled assessment cannot enter competition",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Unreleased assessment cannot enter competition",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Peer teacher cannot bookmark or inspect answers",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Outside class cannot bookmark or inspect answers",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Eligible practice answers available",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Other class cannot start assessed attempt",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Teacher cannot start student assessed attempt",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Eligible student can start assessed attempt",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Other student cannot save someone else attempt",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Owner answer persists in real database",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Peer teacher cannot inspect live classroom",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Wrong class cannot join classroom by code",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Correct class can join classroom",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Quiz target accepts an active exact class",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Quiz target rejects All audience",
+        "status": "PASS"
+    },
+    {
+        "scenario": "Target rejects college-department mismatch",
+        "status": "PASS"
+    }
+]

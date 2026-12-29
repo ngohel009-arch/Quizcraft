@@ -1,0 +1,1118 @@
+/* ============================================================
+   QuizCraft - Global Responsive System (All Devices & Viewports)
+   Breakpoints:
+     - 320px–480px   : Mobile phones
+     - 481px–600px   : Large mobile phones
+     - 601px–768px   : Tablets (portrait)
+     - 769px–1024px  : Large tablets / small laptops
+     - 1025px–1440px : Laptops / standard desktops
+     - 1441px+       : Large desktop & wide monitors
+   Uses overflow-x: clip (not hidden) to preserve position: sticky.
+   ============================================================ */
+
+/* ---------- 1. Global Anti-Overflow & Fluid Foundations ---------- */
+html {
+  scroll-padding-top: 6rem;
+  overflow-x: clip;
+  max-width: 100%;
+}
+body {
+  min-width: 280px;
+  max-width: 100%;
+  overflow-x: clip;
+}
+#main-content {
+  outline: none;
+  max-width: 100%;
+}
+
+.qc-admin-main,
+.qc-portal-main,
+.qc-card,
+.card,
+.qc-qstudio-card,
+.qc-qstudio-hero,
+.qc-alumni-card,
+.row > * {
+  min-width: 0;
+}
+
+.qc-card,
+.card,
+.qc-qstudio-card,
+.qc-alumni-card {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Never shred table cells, headers, badges, or buttons letter-by-letter */
+table,
+thead,
+tbody,
+tr,
+th,
+td,
+.btn,
+.badge,
+.qc-qstudio-chip,
+.qc-qstudio-qnum,
+.nav-link {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+.table th,
+.qc-table th,
+.btn,
+.qc-qstudio-chip {
+  white-space: nowrap;
+}
+.table td.text-nowrap,
+.qc-table td.text-nowrap {
+  white-space: nowrap;
+}
+.table-responsive .table {
+  width: 100%;
+}
+
+.qc-card h1, .qc-card h2, .qc-card h3, .qc-card h4, .qc-card h5,
+.card h1, .card h2, .card h3, .card h4, .card h5 {
+  text-wrap: balance;
+}
+
+/* Fluid media & embeds */
+img, video, canvas, svg {
+  max-width: 100%;
+}
+.qc-card img,
+.card img,
+main video,
+main iframe {
+  max-width: 100%;
+  height: auto;
+}
+main video {
+  object-fit: cover;
+}
+.rounded-circle {
+  object-fit: cover;
+}
+.qc-card pre,
+.card pre,
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Fluid display typography */
+h1, .h1 { font-size: clamp(1.55rem, 2.8vw + 0.5rem, 2.5rem); }
+h2, .h2 { font-size: clamp(1.35rem, 2.1vw + 0.45rem, 2rem); }
+h3, .h3 { font-size: clamp(1.2rem, 1.5vw + 0.45rem, 1.65rem); }
+h4, .h4 { font-size: clamp(1.08rem, 1vw + 0.5rem, 1.35rem); }
+.display-4 { font-size: clamp(1.9rem, 4.5vw, 3.25rem); }
+.display-5 { font-size: clamp(1.65rem, 3.8vw, 2.75rem); }
+.display-6 { font-size: clamp(1.45rem, 3vw, 2.3rem); }
+
+/* Safe responsive wrapping for button groups / flex toolbars / pagination / dropdowns */
+.btn-group {
+  max-width: 100%;
+}
+.input-group {
+  max-width: 100%;
+}
+.pagination,
+.breadcrumb {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.dropdown-menu {
+  max-width: calc(100vw - 1rem);
+  overflow-wrap: anywhere;
+}
+canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
+.alert {
+  overflow-wrap: anywhere;
+}
+.badge {
+  max-width: 100%;
+  white-space: nowrap;
+  text-align: center;
+}
+.ql-access {
+  max-width: min(260px, calc(100vw - 1.5rem));
+}
+.ql-access button {
+  min-height: 38px;
+}
+
+/* ---------- 2. Portal Layout & Sidebar Base (Desktop-first CSS) ---------- */
+.qc-admin-wrap,
+.qc-portal-wrap {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.qc-sidebar {
+  width: 248px;
+  min-width: 248px;
+  max-width: 248px;
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+.qc-sidebar a {
+  min-height: 42px;
+}
+
+.qc-mobile-nav {
+  display: none;
+  color: var(--qc-text) !important;
+  border: 1px solid var(--qc-line-strong) !important;
+  background: var(--qc-surface) !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--qc-shadow-sm);
+}
+.qc-mobile-nav:hover,
+.qc-mobile-nav[aria-expanded="true"] {
+  color: var(--qc-text-heading) !important;
+  background: var(--qc-primary-soft) !important;
+  border-color: var(--qc-primary) !important;
+}
+
+/* ---------- 3. Responsive Tables ---------- */
+.table-responsive,
+.ql-table {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.qc-table {
+  width: 100%;
+}
+.qc-table th {
+  white-space: nowrap;
+}
+.qc-table td {
+  vertical-align: middle;
+}
+.qc-table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+.qc-table-controls .form-control {
+  min-width: 140px;
+  flex: 1 1 180px;
+}
+
+/* ---------- 4. Modals & Dialogs ---------- */
+.modal-dialog {
+  max-width: min(var(--bs-modal-width, 500px), calc(100vw - 1.5rem));
+}
+.modal-content {
+  border-radius: 18px;
+  border-color: var(--qc-line);
+  box-shadow: var(--qc-shadow-lg);
+}
+.modal-body {
+  overflow-wrap: anywhere;
+}
+.modal-footer {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.modal-footer > * {
+  margin: 0;
+}
+
+/* ---------- 5. Focus Rings & Footer ---------- */
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--qc-primary);
+  outline-offset: 3px;
+}
+.qc-footer {
+  overflow-wrap: anywhere;
+}
+.qc-footer .text-white {
+  color: var(--qc-text) !important;
+}
+.qc-footer .d-flex {
+  flex-wrap: wrap;
+}
+
+/* ---------- 6. QuizCraft Quiz Playing & Palette Defaults ---------- */
+.qc-quiz-hud {
+  top: 72px;
+  z-index: 1020;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.qc-option {
+  cursor: pointer;
+  min-height: 52px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.qc-option .form-check-input {
+  flex-shrink: 0;
+  margin-top: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.qc-option .option-text {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.qc-palette {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 0.45rem !important;
+}
+.qc-palette-btn {
+  width: 100%;
+  min-width: 40px;
+  min-height: 40px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.qc-quiz-search-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 260px;
+  min-height: 38px;
+}
+
+/* ============================================================
+   7. LARGE DESKTOP SCREENS (1441px and above)
+   ============================================================ */
+@media (min-width: 1441px) {
+  .qc-admin-wrap,
+  .qc-portal-wrap {
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 2rem;
+    max-width: 1920px;
+    margin-inline: auto;
+  }
+  .qc-sidebar {
+    width: 264px;
+    min-width: 264px;
+    max-width: 264px;
+  }
+  .qc-navbar > .container-fluid {
+    max-width: 1920px;
+    margin-inline: auto;
+  }
+}
+
+/* ============================================================
+   8. MOBILE & TABLET NAVBAR COLLAPSE (<= 991.98px)
+      Fixes laptop 992px-1399px nav links that were stretched to 100% width!
+   ============================================================ */
+@media (max-width: 991.98px) {
+  .qc-navbar .navbar-collapse {
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 0.75rem 0;
+  }
+  .qc-navbar .navbar-collapse .nav-link {
+    width: 100%;
+    min-height: 44px;
+  }
+  .qc-navbar .navbar-collapse .dropdown-menu {
+    margin: 0.25rem 0 0.75rem;
+    box-shadow: none !important;
+  }
+  .qc-navbar .dropdown-item {
+    white-space: normal;
+    min-height: 44px;
+    padding-block: 0.65rem;
+  }
+  .qc-navbar .nav-link.active::after {
+    left: 10px;
+    top: 25%;
+    bottom: 25%;
+    width: 3px;
+    height: auto;
+    transform: none;
+  }
+}
+
+/* Compact horizontal laptop navbar so all groups fit cleanly on ONE row */
+@media (min-width: 992px) and (max-width: 1366px) {
+  .qc-navbar .navbar-nav {
+    gap: 0.1rem !important;
+  }
+  .qc-navbar .nav-link {
+    padding: 0.34rem 0.44rem !important;
+    font-size: 0.805rem !important;
+    white-space: nowrap !important;
+  }
+  .qc-navbar .navbar-brand .qc-role-badge {
+    display: none !important;
+  }
+  .qc-user-pill-name {
+    max-width: 72px !important;
+  }
+}
+
+/* ============================================================
+   9. LAPTOPS (1025px–1440px) & SMALL LAPTOPS (992px–1024px)
+   ============================================================ */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .qc-admin-wrap,
+  .qc-portal-wrap {
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .qc-sidebar {
+    width: 236px;
+    min-width: 236px;
+    max-width: 236px;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1024.98px) {
+  .qc-admin-wrap,
+  .qc-portal-wrap {
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .qc-sidebar {
+    width: 216px;
+    min-width: 216px;
+    max-width: 216px;
+  }
+  .qc-qstudio-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   10. UNIFIED MOBILE DRAWER & TABLETS BELOW (<= 991.98px)
+       Merges upper header + portal sidebar into ONE slide-out drawer!
+   ============================================================ */
+.qc-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.62);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 1085;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.qc-drawer-head {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .qc-admin-wrap,
+  .qc-portal-wrap {
+    display: block !important;
+    width: 100% !important;
+    gap: 0 !important;
+  }
+
+  /* Hide duplicate upper navbar collapse when page has unified portal sidebar */
+  body.qc-has-sidebar .qc-navbar .navbar-collapse {
+    display: none !important;
+  }
+
+  /* Hide legacy second "Portal Menu" inline button completely */
+  .qc-mobile-nav {
+    display: none !important;
+  }
+
+  /* Unified left slide-out drawer */
+  .qc-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: min(312px, 86vw) !important;
+    min-width: 0 !important;
+    max-width: min(312px, 86vw) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 0.85rem calc(1.25rem + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 0 18px 18px 0 !important;
+    border-right: 1px solid var(--qc-line) !important;
+    border-left: 0 !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    background: var(--qc-surface, #101a2e) !important;
+    box-shadow: 12px 0 38px rgba(0, 0, 0, 0.45) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    z-index: 1090 !important;
+    transform: translateX(-106%);
+    visibility: hidden;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
+  }
+
+  body.qc-nav-open .qc-sidebar {
+    display: flex !important;
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  body.qc-nav-open .qc-drawer-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.qc-nav-open {
+    overflow: hidden;
+  }
+
+  .qc-sidebar {
+    touch-action: pan-y;
+  }
+
+  .qc-drawer-head {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 0.9rem 0.2rem 0.75rem;
+    margin: 0 -0.1rem 0.5rem;
+    background: var(--qc-surface, #101a2e);
+    border-bottom: 1px solid var(--qc-line);
+  }
+
+  .qc-drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--qc-line);
+    background: var(--qc-surface-2);
+    color: var(--qc-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .qc-drawer-close:hover {
+    border-color: var(--qc-primary, #38bdf8);
+    background: var(--qc-surface);
+  }
+
+  .qc-drawer-theme-row {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--qc-line);
+  }
+
+  .qc-drawer-theme-row .theme-toggle-btn {
+    color: var(--qc-text) !important;
+    border-radius: 10px;
+    min-height: 44px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .qc-drawer-theme-row .theme-toggle-btn:hover {
+    background: var(--qc-surface-2);
+  }
+
+  /* Compact, balanced mobile top bar */
+  .qc-navbar .navbar-toggler {
+    width: 36px;
+    height: 36px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--qc-line) !important;
+    background: var(--qc-surface-2);
+    color: var(--qc-text);
+    flex-shrink: 0;
+  }
+
+  .qc-admin-main,
+  .qc-portal-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .qc-sidebar a {
+    min-height: 42px;
+  }
+  .qc-qstudio-savebar {
+    position: static;
+  }
+  .qc-result-sticky {
+    position: static !important;
+  }
+  .qc-quiz-hud {
+    top: 58px;
+  }
+  .qc-quiz-search-input {
+    max-width: 100%;
+  }
+}
+
+/* ============================================================
+   11. PORTRAIT TABLETS & LARGE PHONES (601px–768px)
+   ============================================================ */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: clamp(1.85rem, 6vw, 2.5rem) !important;
+    line-height: 1.2 !important;
+  }
+  .qc-landing-wrap .lead {
+    font-size: 1rem !important;
+  }
+  .qc-qstudio-hero {
+    padding: 1.25rem;
+  }
+  .qc-qstudio-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .qc-qstudio-actions > * {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 0;
+  }
+  .qc-qstudio-actions > button:first-child {
+    flex-basis: 100%;
+  }
+  .qc-qstudio-actions form > button {
+    width: 100%;
+  }
+  .qc-header-actions {
+    width: 100%;
+  }
+  .qc-header-actions > * {
+    flex: 1 1 auto;
+  }
+  .qc-table th,
+  .qc-table td {
+    padding: 0.72rem 0.65rem;
+  }
+  .qc-battle-vs {
+    gap: 1.25rem !important;
+  }
+}
+
+/* ============================================================
+   12. LARGE MOBILE PHONES (481px–600px) & SMALL PHONES (<= 600px)
+   ============================================================ */
+@media (max-width: 600px) {
+  .qc-navbar .navbar-brand {
+    font-size: 1.02rem;
+    margin-right: 0.25rem;
+    gap: 0.45rem !important;
+  }
+  .qc-navbar .qc-logo {
+    width: 32px;
+    height: 32px;
+    font-size: 0.98rem;
+  }
+  .qc-navbar .navbar-toggler,
+  #themeToggleMobile {
+    min-width: 42px;
+    min-height: 44px;
+  }
+  .qc-navbar .container-fluid {
+    padding-inline: 0.65rem;
+  }
+  main > .container,
+  main > .container-fluid {
+    padding-inline: 0.85rem;
+  }
+  main .qc-card.p-4,
+  main .qc-card.p-5,
+  .qc-card.p-sm-5 {
+    padding: 1.15rem !important;
+  }
+  .form-control,
+  .form-select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  textarea.form-control {
+    min-height: 100px;
+  }
+  .btn:not(.btn-close),
+  .qc-option {
+    min-height: 44px;
+  }
+  .qc-table {
+    font-size: 0.85rem;
+  }
+  .qc-table-controls {
+    justify-content: flex-start;
+  }
+  .qc-table-controls .form-control {
+    max-width: none !important;
+    flex-basis: 100%;
+  }
+  .modal-dialog {
+    margin: 0.5rem auto;
+    max-width: calc(100vw - 1rem);
+  }
+  .modal-dialog-centered {
+    min-height: calc(100% - 1rem);
+  }
+  .modal-body.p-4 {
+    padding: 1.1rem !important;
+  }
+  .modal-footer .btn {
+    flex: 1 1 auto;
+  }
+
+  /* Quiz Attempt mobile perfection */
+  .qc-quiz-hud {
+    top: 56px;
+    padding: 0.75rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .qc-quiz-hud .qc-timer {
+    font-size: 1.05rem !important;
+  }
+  .qc-question h4 {
+    font-size: 1.05rem !important;
+    line-height: 1.48 !important;
+    margin-bottom: 1rem !important;
+  }
+  .qc-option {
+    padding: 0.78rem 0.85rem !important;
+    align-items: flex-start !important;
+    gap: 0.65rem !important;
+  }
+  .qc-option .form-check-input {
+    margin-top: 0.25rem;
+  }
+  .qc-option .key {
+    flex-shrink: 0;
+  }
+  .qc-option .option-text {
+    font-size: 0.94rem !important;
+  }
+  .qc-flag-btn,
+  .qc-bookmark-btn {
+    font-size: 0.76rem;
+    min-height: 36px !important;
+  }
+  .qc-palette {
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  }
+
+  /* Battle invitations & VS header */
+  .qc-battle-vs {
+    flex-wrap: wrap;
+    gap: 1rem !important;
+  }
+  .qc-battle-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .qc-battle-actions > *,
+  .qc-battle-actions form > .btn {
+    width: 100%;
+  }
+
+  /* Result ring scaling */
+  .qc-ring {
+    width: 128px !important;
+    height: 128px !important;
+  }
+  .qc-ring .pct {
+    font-size: 1.55rem !important;
+  }
+
+  /* Universal safe wrapping for nested headers/bars that lacked flex-wrap */
+  .qc-card > .d-flex.justify-content-between,
+  .qc-qstudio-card > .d-flex.justify-content-between,
+  .qc-admin-main > .d-flex.justify-content-between,
+  .qc-portal-main > .d-flex.justify-content-between,
+  .card-header.d-flex,
+  .card-body > .d-flex.justify-content-between,
+  main > .container > .d-flex.justify-content-between {
+    flex-wrap: wrap !important;
+    gap: 0.5rem;
+  }
+
+  /* AI Tutor mobile & tablet base rules are handled in the max-width: 767.98px block below */
+
+  /* Keep floating Accessibility toggle from covering Submit/Save buttons */
+  .ql-access {
+    right: 10px !important;
+    bottom: 10px !important;
+    padding: 6px 10px !important;
+    font-size: 0.8rem !important;
+  }
+  body {
+    padding-bottom: 3.25rem;
+  }
+
+  /* Auth & OTP forms */
+  .qc-otp-input {
+    max-width: 100%;
+    font-size: 1.35rem;
+    letter-spacing: 0.25em;
+  }
+
+  /* Footer */
+  .qc-footer {
+    margin-top: 2rem !important;
+    padding-top: 2rem !important;
+  }
+  .qc-footer .container {
+    padding-inline: 1rem;
+  }
+}
+
+/* ============================================================
+   12b. AI STUDY TUTOR — TABLET & MOBILE (<= 767.98px)
+   ============================================================ */
+@media (max-width: 767.98px) {
+  .qc-tutor-wrapper {
+    padding-inline: 0;
+  }
+  .qc-chat-main-card {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .qc-chat-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 0.9rem !important;
+  }
+  .qc-chat-messages {
+    min-height: 300px;
+    max-height: 56dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .qc-chat-message {
+    gap: 0.6rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .qc-chat-bubble {
+    max-width: 90% !important;
+  }
+  .qc-chat-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 0.78rem;
+  }
+  .qc-mode-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .qc-mode-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .qc-composer-box .qc-chat-textarea {
+    min-height: 56px;
+    padding: 0.65rem 0.85rem 0.25rem !important;
+    resize: none;
+  }
+  .qc-composer-box .qc-input-actions {
+    position: static !important;
+  }
+}
+
+/* ============================================================
+   12c. UNIVERSAL MOBILE CARD TABLES — ADMIN, STUDENT, TEACHER & LEARNING (screen <= 767.98px)
+   ============================================================ */
+@media screen and (max-width: 767.98px) {
+  .qc-rtable-card {
+    overflow: visible !important;
+  }
+  .qc-rtable-card.p-0 {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .qc-rtable-card.p-0 > .p-3.border-bottom,
+  .qc-rtable-card.p-0 > form > .p-3.border-bottom,
+  .qc-rtable-card.p-0 > .border-bottom {
+    background: var(--qc-surface);
+    border: 1px solid var(--qc-line);
+    border-radius: 14px;
+    margin-bottom: 0.75rem;
+  }
+  .qc-rtable-wrap {
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    max-height: none !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+  .qc-rtable {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: block !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    background: transparent !important;
+  }
+  .qc-rtable thead {
+    display: none !important;
+  }
+  .qc-rtable tbody {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .qc-rtable tbody tr {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    background: var(--qc-surface) !important;
+    border: 1px solid var(--qc-line) !important;
+    border-radius: 14px;
+    padding: 0.85rem 0.95rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    overflow: visible;
+  }
+  .qc-rtable-card:not(.p-0) .qc-rtable tbody tr {
+    background: var(--qc-surface-2) !important;
+  }
+  .qc-rtable tbody tr[hidden] {
+    display: none !important;
+  }
+  .qc-rtable tbody td {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0.36rem 0 !important;
+    border: 0 !important;
+    border-bottom: 1px dashed var(--qc-line) !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    background: transparent !important;
+  }
+  .qc-rtable tbody td:last-child {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .qc-rtable tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 42%;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--qc-muted);
+    text-align: left;
+    padding-top: 0.14rem;
+    line-height: 1.3;
+  }
+  .qc-rtable tbody td.qc-rtable-nolabel::before,
+  .qc-rtable tbody td.qc-rtable-full::before,
+  .qc-rtable tbody td.qc-rtable-title::before,
+  .qc-rtable tbody td.qc-rtable-actions::before {
+    display: none !important;
+  }
+  .qc-rtable tbody td.qc-rtable-title {
+    display: block !important;
+    text-align: left !important;
+    padding: 0 0 0.55rem 0 !important;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid var(--qc-line) !important;
+  }
+  .qc-rtable tbody td.qc-rtable-check {
+    padding: 0 0 0.45rem 0 !important;
+    margin-bottom: 0.15rem;
+    border-bottom: 0 !important;
+    align-items: center;
+  }
+  .qc-rtable tbody td.qc-rtable-check::before {
+    content: 'Select';
+    text-transform: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .qc-rtable tbody td.qc-rtable-stack {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    text-align: left !important;
+    gap: 0.25rem;
+  }
+  .qc-rtable tbody td.qc-rtable-stack::before {
+    max-width: 100%;
+    padding-top: 0;
+  }
+  .qc-rtable tbody td.qc-rtable-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: center;
+    gap: 0.4rem !important;
+    padding: 0.65rem 0 0 0 !important;
+    margin-top: 0.3rem;
+    border-top: 1px solid var(--qc-line) !important;
+    border-bottom: 0 !important;
+    text-align: left !important;
+  }
+  .qc-rtable tbody td.qc-rtable-actions > div,
+  .qc-rtable tbody td.qc-rtable-actions .d-inline-flex,
+  .qc-rtable tbody td.qc-rtable-actions .d-flex {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 0.4rem !important;
+  }
+  .qc-rtable tbody td.qc-rtable-actions .btn {
+    min-height: 38px !important;
+  }
+  .qc-rtable tbody td.qc-rtable-full {
+    display: block !important;
+    text-align: center !important;
+    padding: 1.5rem 0.5rem !important;
+    border-bottom: 0 !important;
+  }
+  .qc-rtable tbody td .text-break,
+  .qc-rtable tbody td small,
+  .qc-rtable tbody td a {
+    overflow-wrap: break-word;
+  }
+  .qc-rtable tbody td > div {
+    max-width: 100% !important;
+  }
+  .qc-rtable tbody td.text-truncate {
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  .qc-rtable-card .qc-table-controls {
+    background: var(--qc-surface);
+    border: 1px solid var(--qc-line);
+    border-radius: 12px;
+    padding: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* ============================================================
+   13. SMALL MOBILE PHONES (320px–480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .qc-navbar .navbar-brand span.fw-bold {
+    font-size: 0.95rem;
+  }
+  .qc-quiz-hud .badge {
+    display: none;
+  }
+  .qc-quiz-hud h5 {
+    font-size: 0.95rem;
+  }
+  .qc-qstudio-kpi-grid {
+    gap: 0.5rem;
+  }
+  .qc-qstudio-kpi-val {
+    font-size: 1.02rem;
+  }
+  .qc-qstudio-kpi-label {
+    font-size: 0.66rem;
+  }
+  .qc-qstudio-tabs .nav-link {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.55rem;
+  }
+  .qc-qstudio-savebar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .qc-qstudio-savebar .btn {
+    width: 100%;
+  }
+  .qc-landing-wrap .btn-lg {
+    width: 100%;
+  }
+  .qc-alumni-metrics {
+    padding: 0.55rem 0.5rem;
+  }
+  .qc-alumni-metric-val {
+    font-size: 0.95rem;
+  }
+  .qc-mobile-quiz-card .btn-sm {
+    min-height: 40px;
+  }
+  #quizWizardTabs .nav-link {
+    font-size: 0.76rem;
+    padding: 0.45rem 0.4rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .qc-qstudio-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .qc-navbar .qc-logo {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ============================================================
+   14. REDUCED MOTION & PORTAL LAPTOP NAV COLLAPSE
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The portal has many navigation groups: collapse them on laptop widths. */
+@media (min-width: 1400px) and (max-width: 1799.98px) {
+  .qc-navbar.navbar-expand-xxl { flex-wrap: wrap; }
+  .qc-navbar.navbar-expand-xxl > .container-fluid { flex-wrap: wrap; }
+  .qc-navbar.navbar-expand-xxl .navbar-toggler { display: block; }
+  .qc-navbar.navbar-expand-xxl .navbar-collapse { display: none !important; flex-basis: 100%; }
+  .qc-navbar.navbar-expand-xxl .navbar-collapse.show { display: block !important; }
+  .qc-navbar.navbar-expand-xxl .navbar-nav { flex-direction: column; align-items: stretch !important; padding-left: 0 !important; }
+  .qc-navbar.navbar-expand-xxl .navbar-nav .dropdown-menu { position: static; }
+  .qc-navbar .d-xxl-none { display: flex !important; }
+  .qc-navbar .d-none.d-xxl-block, .qc-navbar .d-none.d-xxl-flex { display: none !important; }
+  .qc-navbar .navbar-collapse > .btn { margin: 0.75rem 0 !important; }
+}
