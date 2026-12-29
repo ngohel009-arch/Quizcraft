@@ -1,95 +1,448 @@
-<<<<<<< HEAD
-# Quizcraft
-=======
-# QuizCraft — updated website
+QuizCraft – Online Quiz & Learning Management System
+QuizCraft is a web-based platform for creating quizzes, conducting online exams, managing students and teachers, and supporting students with learning tools.
+This README explains the project in simple language so that another developer (or you after several months) can understand what the project does, how to run it, and where to find its main features.
+---
+1. What does QuizCraft do?
+QuizCraft has three main user roles:
+Role	What they can do
+Super Admin	Manage the institution, teachers, students, classes, quizzes, reports and platform settings.
+Teacher	Manage assigned classes, create quizzes, add questions, review results and support students.
+Student	Take available quizzes, view results, use learning tools and participate in activities.
+The project also includes a shared Learning Workspace that provides learning and classroom-related tools.
+2. Main Features
+Account and user management
+Separate login areas for students, teachers and Super Admin.
+Student registration and approval workflow.
+Teacher/faculty approval.
+Profile and account management.
+Optional Google sign-in and email OTP login.
+Role-based permissions.
+Quiz and examination
+Teachers and administrators can create and manage quizzes.
+Add questions to quizzes using the question bank.
+Set quiz duration, passing percentage and availability period.
+Target quizzes to the appropriate class.
+Students can attempt published quizzes.
+Answers are saved while the student is taking the quiz.
+The server checks and calculates submitted answers.
+Teachers can manage results and decide when answers or solutions are available.
+Exam security
+Depending on the quiz settings, the system can:
+Display one question at a time.
+Shuffle questions and answer options.
+Show a student/attempt watermark and exam policy notice.
+Record tab switching and window-focus events.
+Use optional webcam and screen-sharing features.
+Save exam security events and screenshots for authorized review.
+Note: Webcam and screen-sharing features need browser permission and a secure HTTPS connection in production. They can be tested on localhost.
+AI learning tools
+When Gemini API settings are configured, the project can provide:
+AI Study Tutor.
+AI-generated quiz questions.
+Question explanations.
+AI-generated cosmetic items.
+Some AI features require an API key. The basic quiz system does not require AI to be configured.
+Learning Workspace
+The workspace includes tools for:
+Study plans and reminders.
+Learning resources.
+Student doubts and teacher support.
+Live classroom rooms.
+Result review requests.
+Student learning portfolios and reports.
+Account security.
+Question quality tools for staff.
+Competitions and student engagement
+Student-versus-student quiz battles.
+Quiz tournaments.
+Leaderboards.
+XP, levels, streaks and achievements.
+Cosmetic shop and student inventory.
+Coin/payment request features.
+Results and certificates
+Quiz results and performance reports.
+Student performance and weak-topic reports.
+PDF reports.
+Certificates with QR-based verification.
+Announcements, notifications and feedback.
+---
+3. Technologies Used
+Part	Technology
+Backend	PHP 8.1 or later
+Database	MySQL / MariaDB
+Database connection	PHP MySQLi
+Frontend	HTML, CSS, JavaScript
+UI	Bootstrap / Bootstrap Icons and custom CSS
+Local server	XAMPP (Apache + MySQL)
+Optional AI	Google Gemini API
+Optional sign-in	Google OAuth
+Optional email	SMTP, Gmail relay or Brevo
+The project does not require Composer or a Node.js build process for its normal setup.
+4. Project Folder Structure
+Use this section as a map when you return to the code.
+```text
+quizcraft-final/
+│
+├── admin/             # Legacy admin routes
+├── superadmin/        # Super Admin pages
+├── teacher/           # Teacher pages
+├── student/           # Student dashboard and pages
+├── learning/          # Shared Learning Workspace
+│   └── views/         # Individual workspace screens
+│
+├── api/               # JSON API endpoints
+├── ajax/              # Background requests used by the quiz
+├── certificate/       # Public certificate verification
+│
+├── assets/
+│   ├── css/           # Stylesheets and responsive styles
+│   ├── js/            # JavaScript functionality
+│   └── images/        # Project images (if present)
+│
+├── config/            # Application and database configuration
+├── includes/          # Shared PHP functions and security helpers
+├── database/          # SQL database file
+├── storage/           # Logs and private generated files
+├── uploads/           # User-uploaded files
+│
+├── .env               # Local configuration – do not upload
+├── .env.infinityfree.example
+├── .htaccess          # Apache rules
+└── README.md          # Project documentation
+```
+Where should I look in the code?
+If you want to understand or change…	Start here
+Database connection	`config/db.php`
+Application configuration	`config/app.php`
+Login and session handling	`includes/auth.php`
+Permission checks	`includes/permissions.php`
+Quiz access rules	`includes/quiz_access.php`
+Quiz security settings	`includes/exam_security.php`
+Quiz autosave	`ajax/save_answers.php`
+Exam event logging	`ajax/log_exam_event.php`
+Main styles	`assets/css/`
+Frontend JavaScript	`assets/js/`
+Super Admin features	`superadmin/`
+Teacher features	`teacher/`
+Student features	`student/`
+Learning Workspace	`learning/`
+---
+5. How the Project Works
+A simplified view of how a page request is handled:
+```text
+User opens a page
+       |
+       v
+PHP page loads
+       |
+       v
+Authentication checks the session
+       |
+       v
+Role and permission checks
+       |
+       v
+Shared PHP functions run
+       |
+       v
+Database is read or updated
+       |
+       v
+Page is displayed to the user
+```
+Important parts
+`config/` contains application and database configuration.
+`includes/` contains shared code used by multiple pages, such as authentication, permissions, quiz rules and notifications.
+Role folders contain the pages for each type of user.
+`api/` and `ajax/` handle requests made in the background by JavaScript.
+`assets/` contains the CSS and JavaScript used by the website.
+`storage/` is used for runtime files such as logs and private reports.
+---
+6. How to Run the Project on Your Computer
+The easiest way to run QuizCraft locally is with XAMPP.
+Requirements
+Windows, macOS or Linux.
+XAMPP with Apache and MySQL.
+PHP 8.1 or later.
+A web browser.
+Step 1 – Install and start XAMPP
+Install XAMPP.
+Open XAMPP Control Panel.
+Start Apache.
+Start MySQL.
+Step 2 – Put the project in the web folder
+Extract or clone the project into:
+```text
+C:\xampp\htdocs\quizcraft-final
+```
+Your project should be accessible from:
+```text
+http://localhost/quizcraft-final/
+```
+If you use a different folder name, use that name in the URL and in `QC_BASE_URL`.
+Step 3 – Create the database
+Open `http://localhost/phpmyadmin/`.
+Click New.
+Create a database named:
+```text
+quiz_db
+```
+Select the new database.
+Open the Import tab.
+Select the SQL file in the project's `database/` folder.
+Click Import or Go and wait for the import to finish.
+The SQL file included with this project is named `quiz_db (18).sql`. If you rename it, select the new filename during import.
+Step 4 – Configure the environment
+In the project root, copy `.env.infinityfree.example`.
+Rename the copy to `.env`.
+Open `.env` in a text editor.
+Set the local database details.
+Example for a standard XAMPP installation:
+```env
+QC_DB_HOST=localhost
+QC_DB_PORT=3306
+QC_DB_NAME=quiz_db
+QC_DB_USER=root
+QC_DB_PASS=
 
-This version routes student registration to the assigned class teacher and restricts quizzes to their creator and the exact student class, department and college. Administrators retain oversight.
+QC_BASE_URL=http://localhost/quizcraft-final
+QC_TIMEZONE=Asia/Kolkata
+QC_ENV=development
+QC_PRIVATE_PATH=
 
-## XAMPP installation
+QC_LOGIN_OTP=0
+```
+If your MySQL root account has a password, enter it as `QC_DB_PASS`.
+Keep `.env` private. Do not commit it to GitHub.
+Step 5 – Open QuizCraft
+Open this address in your browser:
+```text
+http://localhost/quizcraft-final/
+```
+You should now reach the application.
+Step 6 – Initial setup
+For a new/empty database, the Super Admin should configure the institution before normal use:
+Add the college or institution.
+Add departments.
+Set up academic sessions and semesters.
+Add subjects.
+Create classes or sections.
+Approve teacher accounts.
+Assign teachers to the appropriate classes and subjects.
+Review student registration requests.
+The exact first login credentials are not documented here. Use the credentials supplied with your project or the account setup process; do not assume a default username or password.
+---
+7. How to Use Each Portal
+Super Admin
+Login page:
+```text
+http://localhost/quizcraft-final/login.php?portal=superadmin
+```
+The Super Admin manages the overall platform, including:
+Colleges, departments, subjects and classes.
+Academic sessions and semesters.
+Teacher assignments and approvals.
+Student accounts and registration approvals.
+Quizzes and question banks.
+Tournaments and battles.
+Results, reports and certificates.
+Payments, announcements and platform settings.
+Security events and audit logs.
+Main code folder: `superadmin/`
+Teacher
+Login page:
+```text
+http://localhost/quizcraft-final/login.php?portal=teacher
+```
+Teachers can use the features allowed by their assigned permissions, including:
+Manage assigned classes and subjects.
+Create and edit quizzes.
+Add questions.
+Use the AI quiz generator when configured.
+Review student submissions and results.
+View student performance reports.
+Handle assigned student registration requests.
+Participate in learning and classroom activities.
+Main code folder: `teacher/`
+Student
+Login page:
+```text
+http://localhost/quizcraft-final/login.php?portal=student
+```
+Students can use the features available to their accounts, including:
+View available quizzes.
+Attempt quizzes and submit answers.
+View results and reports when released.
+Use AI learning tools when configured.
+Join quiz battles and tournaments.
+View achievements and leaderboards.
+Use the learning workspace.
+View announcements and notifications.
+Access certificates when issued.
+Main code folder: `student/` and student-facing PHP pages in the project root.
+---
+8. Main Quiz Process
+This is the normal quiz process from creation to result.
+```text
+Teacher/Admin creates a quiz
+          |
+          v
+Adds questions to the quiz
+          |
+          v
+Sets class, time and quiz options
+          |
+          v
+Publishes the quiz
+          |
+          v
+Eligible student opens the quiz
+          |
+          v
+Student answers questions
+          |
+          v
+Answers are autosaved
+          |
+          v
+Student submits the quiz
+          |
+          v
+Server checks and grades answers
+          |
+          v
+Result is stored and displayed
+```
+Important quiz files
+File	Purpose
+`teacher/quizzes.php`	Teacher quiz management
+`teacher/questions.php`	Teacher question bank
+`superadmin/admin_quizzes.php`	Admin quiz management
+`superadmin/questions.php`	Admin question bank
+`quiz.php`	Student quiz attempt page
+`submit_quiz.php`	Quiz submission and grading
+`result.php`	Result page
+`ajax/save_answers.php`	Saves answers during an attempt
+`ajax/log_exam_event.php`	Records exam security events
+---
+9. Database
+The project uses MySQL/MariaDB.
+The SQL file is stored in:
+```text
+database/quiz_db (18).sql
+```
+The database supports these main areas:
+User accounts, roles and permissions.
+Colleges, departments, classes and academic sessions.
+Quizzes, questions, attempts, answers and results.
+Exam security events and audit logs.
+Learning resources, doubts and live rooms.
+AI chat and usage records.
+Battles and tournaments.
+Achievements, inventory and payment requests.
+Certificates, announcements, notifications and feedback.
+Use phpMyAdmin to view the tables and records. Do not publish a database dump containing real student details or other private information.
+---
+10. API and AJAX
+These folders contain PHP endpoints used by the frontend.
+`api/`
+Used for application features that need structured data, such as quiz data, battle status, tournament status and notification counts.
+Some important files:
+`api/quizzes.php`
+`api/battle_status.php`
+`api/tournament_match_status.php`
+`api/notifications_count.php`
+`api/ai_cosmetic.php`
+`ajax/`
+Used for background actions during a quiz:
+`ajax/save_answers.php` – saves answers without reloading the page.
+`ajax/log_exam_event.php` – records supported exam events.
+`ajax/save_screenshot.php` – handles exam screenshot uploads.
+Do not remove or rename these endpoints without checking the JavaScript and PHP pages that call them.
+---
+11. Optional Services
+Some features need external service credentials. The main quiz and account features can be used without configuring every integration.
+Service	Used for	Configuration
+Google Gemini	AI tutor and AI-generated content	`QC_AI_KEY` and related AI settings
+Google OAuth	Google sign-in	Google client ID and secret
+Email provider	OTP and email delivery	SMTP, Gmail relay or Brevo settings
+UPI	Payment requests	`QC_UPI_PAYMENT_ID`
+Keep all API keys, passwords and private URLs in `.env`, not in PHP source code or public documentation.
+---
+12. Deploying the Project
+For InfinityFree/shared hosting, follow the separate guide included in the project:
+`INFINITYFREE_DEPLOY_GUIDE.md`
+In general, deployment requires:
+Create a hosting account and database.
+Upload the project files.
+Import the SQL database.
+Create and configure the server's `.env` file.
+Update the base URL and database credentials.
+Enable HTTPS.
+Test login, quizzes, results and file permissions.
+Hosting providers may have different PHP versions, extension support and restrictions. Check that the host supports the requirements in this README before deployment.
+---
+13. Common Problems
+Problem	Things to check
+Database connection error	MySQL is running; database name, username and password in `.env` are correct.
+Page not found	Project folder name and URL match.
+Blank page or HTTP 500	Check `storage/logs/php-error.log` and the Apache error log.
+CSS or JavaScript not loading	Check the browser console and `QC_BASE_URL`.
+Login or OTP issue	Check account approval, OTP setting and email configuration.
+AI feature not working	Check the Gemini API key and AI settings.
+Webcam/screen share unavailable	Use localhost or HTTPS and allow browser permissions.
+Quiz not visible to a student	Check publication status, class targeting, availability dates and attempt rules.
+---
+14. Before Uploading to GitHub
+Never upload private credentials or real user information.
+Create a `.gitignore` file in the project root:
+```gitignore
+# Private environment configuration
+.env
+.env.*
+!.env.infinityfree.example
 
-1. Back up your existing project and export the current database in phpMyAdmin.
-2. Extract the package. For your existing setup, copy the contents of `quizcraft-final` into `C:\xampp\htdocs\quizcraft\`; keep your existing `.env` and uploaded files.
-3. Start Apache and MySQL.
-4. Choose ONE database option below. Do not import multiple full SQL files into the same database.
-5. Verify `.env`: database `quizcraft`, host `localhost`, port `3306`, user `root`, and your MySQL password (usually blank in local XAMPP).
-6. Open `http://localhost/quizcraft/`. Keep `QC_BASE_URL` in `.env` aligned with the folder name.
-7. Sign in as admin at `login.php?portal=superadmin` using your existing account.
-8. Import `database/migrate_exam_security.sql` into the `quizcraft` database after the main database import.
-9. Assign class teachers and correct incomplete older quiz audiences as described below.
+# Runtime files
+storage/logs/*.log
+storage/mail/*
+storage/private/audit.key
+storage/private/quiz-reports/*
+storage/private/quiz-screenshots/*
 
-Requirements: PHP 8.1+ with mysqli, mbstring, curl, fileinfo, GD and openssl; MySQL 8 or MariaDB 10.4+. Verify the PHP extensions and database version in your local XAMPP installation before use.
-
-## Database options
-
-| File | Purpose |
-|---|---|
-| `database/quizcraft.sql` | Recommended restored installation: 61 required tables and records from your supplied SQL. Import into an EMPTY database. |
-| `database/quizcraft_schema.sql` | Fresh installation with reference/institution lists but no user accounts or quizzes. Create the first admin using `C:\xampp\php\php.exe tools\create_admin.php`. |
-| `database/upgrade_class_access.sql` | One-time, non-destructive upgrade for the exact schema in your supplied `quizcraft (3).sql`. Export a backup first. |
-
-The corrected database uses the same database name, `quizcraft`. To use the restored file, select an empty database in phpMyAdmin; do not import it over existing tables. Alternatively use the one-time upgrade against your supplied schema.
-
-The original SQL has 62 tables. The corrected base installation omits the old unused `exam_security_events` table and `peer_explanations`; the new `class_teachers` table brings the base total to 61. The examination-security migration creates a separate `quiz_exam_security_events` table for attempt-linked browser activity, bringing the migrated base total to 62. Legacy upgrade installations can retain their old `exam_security_events` table and history without a name collision. Login/session, learning, competitions, certificates, rewards and payment tables remain because the corresponding features use them.
-
-The class-access upgrade preserves the two old tables and their history, so it has 63 tables before examination-security migration; the additional `quiz_exam_security_events` table brings that upgrade path to 64. It does not destructively delete old records. The original upload remains the source for historical rows in omitted tables. Do not apply obsolete table-reduction scripts from earlier versions: `user_sessions` is required for login.
-
-## First admin setup — required
-
-1. Confirm college and department records.
-2. Approve teachers in Pending Faculty. Ensure each teacher has the correct college and department in User Directory.
-3. Open Classes & Sections and create the actual class/section labels, for example `Sem 5 - A`.
-4. Under **Class teacher assignments**, select the class and its teacher. The teacher's college and department determine the enrollment queue.
-5. There is one class teacher per college + department + class. Assigning another teacher replaces that mapping and routes pending requests to the newly assigned teacher.
-
-Students select college, department and class when registering. Only classes with an approved, active class teacher are selectable. The assigned teacher receives an in-app notification and sees the request in Pending Approvals. Other teachers cannot list or approve the request, including by changing its ID. Admin can oversee and review requests.
-
-Approval preserves the student's chosen password, requested class, college, department and profile, and requires a unique enrollment number. Students use the same registered password after approval. New Google users also complete the class/department form before approval.
-
-## Correct incomplete older data — required
-
-The uploaded database has 10 quizzes: seven have no class, two use `All`, and one has `Sem 1`. One quiz has no creator. One student account has no class. The intended class cannot safely be guessed.
-
-- Admin → **Quiz Audiences**: select the correct creator and target class for each older quiz. The creator defines the college/department. Saving the audience makes the quiz a draft; review it and publish from All Quizzes. Recorded scores remain intact. Changes are blocked during an active attempt.
-- Admin → **User Directory**: set the missing student class.
-- Admin → **Pending Students**: assign a missing class to an incomplete older request and route it to its teacher.
-
-Incomplete quiz audiences remain private until corrected. Missing college/department values are restored from a known teacher owner only. No class-teacher mapping is guessed.
-
-## Teacher and student workflow
-
-1. Teacher → My Quizzes → Create. Select the exact target class; college and department come from the teacher account.
-2. Choose optional start/end times in India time. Scheduling does not override the class/section.
-3. New quizzes are drafts. Use **Add questions** to open the Question Bank and add questions.
-4. **Preview quiz** shows only the creator/admin preview and does not create a student attempt.
-5. Publish from My Quizzes after questions and audience are complete.
-6. Only the creator can access the quiz, questions and submissions. Same-department and other-department teachers are excluded. Admin retains oversight.
-7. Only students in the exact class + department + college can access it; schedule and attempt limits are enforced on the server.
-8. Answers are saved, graded and finalized server-side. Teachers release solutions when appropriate.
-
-Battles use explicitly released, unscheduled practice quizzes so they cannot bypass a scheduled assessment. Bookmarks and learning routes also enforce quiz access and answer-release rules.
-
-## Email, OTP and integrations
-
-Your existing `.env` configuration is retained in this private package. Keep this file private. Existing passwords remain unchanged; use Forgot Password if you do not remember one.
-
-Real login/reset OTP delivery requires valid SMTP credentials. Use `QC_MAIL_MODE=smtp` and your actual email configuration. No real email was sent during testing.
-
-For local testing only, set `QC_ENV=development` and `QC_MAIL_MODE=log`. OTP emails are written to `storage/mail/`; open the newest file locally to read the code. They are not emailed or shown on the login screen.
-
-AI generation and Google login need valid provider credentials. These external integrations were not live-tested. Core registration, teacher approval, manual quizzes and grading do not require AI.
-
-Bootstrap, its JavaScript and Bootstrap Icons are bundled locally. Optional online web fonts and Font Awesome may require internet; core layout and navigation work with local assets.
-
-## Mobile access and troubleshooting
-
-Use the same Wi-Fi as the XAMPP laptop and set `QC_BASE_URL` to its reachable local IP if opening from a phone. `localhost` on a phone means the phone, not your laptop. Allow Apache through the laptop firewall for your private network.
-
-If classes are missing during registration, assign a class teacher. If a quiz is missing, check creator, target class/department/college, publication status and time window. If an existing device lock prevents login, use Admin → User Directory → Reset device. Restored SQL clears stale device tokens.
-
-Database error references are recorded in `storage/logs/php-error.log`. Check `.env` and confirm the intended SQL file was imported. See VERIFICATION.md for the checks and limitations.
-
-
-## Examination security
-
-The existing quiz attempt engine now supports per-quiz one-question display, persistent per-attempt question randomization, answer-option shuffling, browser tab/focus event logging, a visible attempt watermark and an examination policy notice. Teacher and Super Admin quiz forms contain the new settings; the **Exam Security Events** page provides authorized event review. Apply `database/migrate_exam_security.sql` after the main database import. Read [EXAM_SECURITY.md](EXAM_SECURITY.md) for the full installation, changed-file list, testing checklist and browser limitations.
->>>>>>> e67b48a (final commit)
+# User uploads
+uploads/avatars/*
+uploads/photos/*
+```
+Before pushing:
+Check that `.env` is not staged.
+Remove real user uploads and private reports.
+Check the SQL file for real student/user records. Replace it with a schema-only or anonymized demo database if needed.
+Do not include passwords, API keys, email credentials or private tokens.
+Review the files shown by `git status`.
+Upload to GitHub
+Run these commands from the project folder:
+```bash
+git init
+git add .
+git status
+git commit -m "Initial QuizCraft project"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git push -u origin main
+```
+Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with your GitHub details.
+If a secret has already been pushed, changing `.gitignore` is not enough. Revoke or rotate the exposed credential.
+---
+15. Quick Reminder for Returning Developers
+When you come back to this project after a long time:
+Start Apache and MySQL in XAMPP.
+Open the project folder in your code editor.
+Check `.env` for database and base URL settings.
+Open phpMyAdmin and confirm that `quiz_db` exists.
+Visit `http://localhost/quizcraft-final/`.
+Use the folder map in this README to locate the feature you want to change.
+Check both the PHP page and its related files in `includes/`, `api/`, `ajax/` and `assets/` before changing functionality.
+Recommended starting points: `config/db.php`, `includes/auth.php`, `teacher/`, `student/`, `superadmin/` and `learning/`.
+---
+Project Status
+This repository contains the QuizCraft PHP application and its supporting database/setup files. Review the configuration and deployment requirements in this README before running it in a new environment.
